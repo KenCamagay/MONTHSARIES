@@ -1,6 +1,10 @@
+//layout.tsx
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import TransitionProvider from "./components/TransitionProvider";
+import BackgroundMusic from "./components/BackgroundMusic";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,9 +16,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "Monthsaries | For My Wife ♡",
-  description: "A romantic monthsary letter website",
+export const metadata: Metadata = {
+  title: "Ken & Riza | Our Love Story ♡",
+  description: "A romantic website for Ken and Riza",
 };
 
 export default function RootLayout({
@@ -27,7 +31,8 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <BackgroundMusic />
+        <TransitionProvider>{children}</TransitionProvider>
       </body>
     </html>
   );
